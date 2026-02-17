@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+:root {
+  --bg-midnight: #020617;
+  --bg-card: rgba(15, 23, 42, 0.6);
+  /* Glassmorphism – high-end frosted glass */
+  --glass: rgba(255, 255, 255, 0.035);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-border-warm: rgba(245, 158, 11, 0.08);
+  --glass-border-cool: rgba(20, 184, 166, 0.08);
+  --cyan: #22d3ee;
+  --teal: #14b8a6;
+  --indigo: #6366f1;
+  --indigo-soft: rgba(99, 102, 241, 0.35);
+  --amber: #f59e0b;
+  --cyan-dim: rgba(34, 211, 238, 0.4);
+  --cyan-glow: rgba(34, 211, 238, 0.25);
+  --amber-glow: rgba(245, 158, 11, 0.2);
+  --teal-glow: rgba(20, 184, 166, 0.2);
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background: #020617;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-midnight);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan-dim);
+}
+
+/* Glassmorphism utility – high-end frosted glass */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Bento card: frosted glass + border-glow on hover (projects) */
+.glass-bento {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 8px 32px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.glass-bento:hover {
+  border-color: rgba(34, 211, 238, 0.25);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 0 0 1px rgba(34, 211, 238, 0.15),
+    0 0 30px rgba(34, 211, 238, 0.12),
+    0 0 60px rgba(34, 211, 238, 0.06),
+    0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.glass-strong {
+  background: rgba(10, 14, 23, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+/* Glow effects */
+.glow-cyan {
+  box-shadow: 0 0 20px var(--cyan-glow), 0 0 40px var(--cyan-glow);
+}
+
+.text-glow {
+  text-shadow: 0 0 20px var(--cyan-glow), 0 0 40px var(--cyan-glow);
+}
+
+/* Section layout - consistent alignment, tighter spacing */
+.section-wrap {
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.section-wrap.narrow {
+  max-width: 56rem;
+}
+
+.section-wrap.compact {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+  max-width: 36rem;
+}
+
+/* Section title underline – gradient (blue to purple) */
+.section-title-underline {
+  width: 80px;
+  height: 4px;
+  border-radius: 2px;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.9), rgba(139, 92, 246, 0.9));
+}
+
+.card-base {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+    0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Proper box alignment - Glassmorphism cards (GPU Heatmap) */
+.box-card {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+    0 4px 24px rgba(0, 0, 0, 0.2);
+}
+@media (min-width: 640px) {
+  .box-card {
+    padding: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .box-card {
+    padding: 1.5rem 1.75rem;
+  }
+}
+
+.section-grid {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+}
+.section-grid.cols-1 { grid-template-columns: 1fr; }
+.section-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.section-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 767px) {
+  .section-grid.cols-2,
+  .section-grid.cols-3 { grid-template-columns: 1fr; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .section-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Data stream background - glitch scan */
+@keyframes glitch-scan {
+  0% { opacity: 0.6; }
+  100% { opacity: 0; }
+}
+
+/* GPU Heatmap – animated film grain */
+@keyframes grain {
+  0%, 100% { background-position: 0 0; }
+  10% { background-position: -5% -10%; }
+  20% { background-position: -15% 5%; }
+  30% { background-position: 7% -25%; }
+  40% { background-position: -25% 25%; }
+  50% { background-position: 15% 0; }
+  60% { background-position: 0 15%; }
+  70% { background-position: 25% -5%; }
+  80% { background-position: -10% 20%; }
+  90% { background-position: 10% 10%; }
+}
